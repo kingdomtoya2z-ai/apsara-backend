@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import "dotenv/config";
 import { escapeHtml } from "../utils/sanitize.js";
+import { MAIL_FROM, FRONTEND_URL, SUPPORT_EMAIL } from "../utils/emailConfig.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -8,7 +9,7 @@ export const sendAdApprovalMail = async (email, adTitle, adId) => {
   try {
     const safeTitle = escapeHtml(adTitle || "");
     const mailConfigurations = {
-      from: "info@hiremyescort.com",
+      from: MAIL_FROM,
       to: email,
       subject: "Your Advertisement Has Been Approved",
       html: `
@@ -16,7 +17,7 @@ export const sendAdApprovalMail = async (email, adTitle, adId) => {
                   <div style="max-width: 600px; margin: 0 auto; background-color: white; padding: 30px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
                       <h2 style="color: #9333ea; margin-bottom: 20px;">✓ Advertisement Approved</h2>
                       <p style="color: #333; font-size: 16px; line-height: 1.6;">
-                          Great news! Your advertisement has been approved and is now live on HireMyEscort.
+                          Great news! Your advertisement has been approved and is now live on apsara of india.
                       </p>
                       <div style="background-color: #f0f0f0; padding: 15px; border-left: 4px solid #9333ea; margin: 20px 0;">
                           <p style="margin: 5px 0; color: #555;"><strong>Ad Title:</strong> ${safeTitle}</p>
@@ -26,7 +27,7 @@ export const sendAdApprovalMail = async (email, adTitle, adId) => {
                           Your ad is now visible to potential clients. You can manage your advertisement from your dashboard.
                       </p>
                       <div style="text-align: center; margin-top: 30px;">
-                          <a href="${process.env.FRONTEND_URL || "https://hiremyescort.com"}/dashboard" style="background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">View Dashboard</a>
+                          <a href="${FRONTEND_URL}/my-dashboard" style="background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">View Dashboard</a>
                       </div>
                       <p style="color: #999; font-size: 12px; margin-top: 30px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
                           If you have any questions, please contact our support team.
@@ -70,7 +71,7 @@ export const sendAdRejectionMail = async (
     }
 
     const mailConfigurations = {
-      from: "info@hiremyescort.com",
+      from: MAIL_FROM,
       to: email,
       subject: `Your Advertisement Has Been Rejected${refundAmount > 0 ? " - Coins Refunded" : ""}`,
       html: `
@@ -90,7 +91,7 @@ export const sendAdRejectionMail = async (
                           Please review the rejection reason and make necessary changes to comply with our community guidelines. You can resubmit your advertisement after making the corrections.
                       </p>
                       <div style="text-align: center; margin-top: 30px;">
-                          <a href="${process.env.FRONTEND_URL || "https://hiremyescort.com"}/dashboard" style="background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">Go to Dashboard</a>
+                          <a href="${FRONTEND_URL}/my-dashboard" style="background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block;">Go to Dashboard</a>
                       </div>
                       <p style="color: #999; font-size: 12px; margin-top: 30px; text-align: center; border-top: 1px solid #eee; padding-top: 20px;">
                           If you believe this is an error, please contact our support team for assistance.
@@ -120,7 +121,7 @@ export const sendDeleteEmail = async (
     
 
     const mailConfigurations = {
-      from: "info@hiremyescort.com",
+      from: MAIL_FROM,
       to: email,
       subject: `Your Acoount is been suspended and permanently deleted by our Admin`,
       html: `
@@ -153,7 +154,7 @@ export const sendAdExpiryMail = async (email, adTitle, adId, adType, expiryPerio
     const adTypeLabel = adType === "premium" ? "Premium" : adType === "golden" ? "Golden" : "Free";
     
     const mailConfigurations = {
-      from: "info@hiremyescort.com",
+      from: MAIL_FROM,
       to: email,
       subject: "Your Advertisement Has Expired",
       html: `
@@ -174,7 +175,7 @@ export const sendAdExpiryMail = async (email, adTitle, adId, adType, expiryPerio
                       </p>
                       <h3 style="color: #333; margin-top: 25px; margin-bottom: 15px;">How to Renew:</h3>
                       <ol style="color: #555; font-size: 16px; line-height: 1.8;">
-                          <li>Log in to your HireMyEscort account</li>
+                          <li>Log in to your apsara of india account</li>
                           <li>Go to your Dashboard</li>
                           <li>Navigate to the "Renew Ads" section</li>
                           <li>Find your expired ad and click "Renew ad"</li>
@@ -185,12 +186,12 @@ export const sendAdExpiryMail = async (email, adTitle, adId, adType, expiryPerio
                           Renewal is available as Golden or Premium. The same coin deduction applies when you renew. Check your coin balance in your Dashboard before renewing.
                       </p>
                       <div style="text-align: center; margin-top: 30px;">
-                          <a href="https://hiremyescort.com/user-dashboard" style="display: inline-block; background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
+                          <a href="${FRONTEND_URL}/my-dashboard" style="display: inline-block; background-color: #9333ea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; font-weight: bold;">
                               Go to Dashboard
                           </a>
                       </div>
                       <p style="color: #999; font-size: 14px; text-align: center; margin-top: 30px;">
-                          Questions? Contact our support team at support@hiremyescort.com
+                          Questions? Contact our support team at ${SUPPORT_EMAIL}
                       </p>
                   </div>
               </div>

@@ -1,22 +1,24 @@
 import { Resend } from "resend";
 import "dotenv/config";
+import { MAIL_FROM, SUPPORT_EMAIL } from "../utils/emailConfig.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
 export const sendOTPMail = async (otp, email) => {
   try {
     const mailConfigurations = {
-      from: "HireMyEscort <info@hiremyescort.com>",
+      from: MAIL_FROM,
       to: email,
-      subject: "Password Reset OTP",
+      subject: "Password Reset OTP — apsara of india",
       html: `
                 <div style="font-family: Arial, sans-serif; padding: 20px;">
                     <h2>Password Reset OTP</h2>
-                    <p>Your OTP for password reset is:</p>
+                    <p>Your OTP for your apsara of india password reset is:</p>
                     <div style="background-color: #f0f0f0; padding: 15px; border-radius: 5px; text-align: center; margin: 20px 0;">
                         <h1 style="color: #9333ea; margin: 0;">${otp}</h1>
                     </div>
                     <p style="color: #999; font-size: 12px;">This OTP will expire in 10 minutes.</p>
+                    <p style="color: #999; font-size: 12px;">Need help? Contact us at ${SUPPORT_EMAIL}</p>
                 </div>
             `,
     };

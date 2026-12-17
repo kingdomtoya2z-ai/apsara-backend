@@ -1,5 +1,6 @@
 import { Resend } from "resend";
 import { escapeHtml, ensureString } from "../utils/sanitize.js";
+import { MAIL_FROM, FROM_EMAIL } from "../utils/emailConfig.js";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
@@ -25,8 +26,8 @@ export const sendContactEmail = async (req, res) => {
 
     // Send email to admin via Resend
     const response = await resend.emails.send({
-      from: "HireMyEscort <info@hiremyescort.com>",
-      to: "info@hiremyescort.com",
+      from: MAIL_FROM,
+      to: FROM_EMAIL,
       subject: `New Contact Form Submission: ${rawSubject || "General Inquiry"}`,
       html: `
         <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
@@ -44,7 +45,7 @@ export const sendContactEmail = async (req, res) => {
           </div>
           
           <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee; font-size: 12px; color: #888;">
-            <p>This is an automated message from HireMyEscort contact form.</p>
+            <p>This is an automated message from the apsara of india contact form.</p>
             <p>Submitted on: ${new Date().toLocaleString()}</p>
           </div>
         </div>
@@ -54,16 +55,16 @@ export const sendContactEmail = async (req, res) => {
     // Send confirmation email to user
     try {
       await resend.emails.send({
-        from: "HireMyEscort <info@hiremyescort.com>",
+        from: MAIL_FROM,
         to: rawEmail,
-        subject: "We Received Your Message - HireMyEscort",
+        subject: "We Received Your Message — apsara of india",
         html: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; background-color: #f9f9f9;">
             <h2 style="color: #333; border-bottom: 3px solid #ec4899; padding-bottom: 10px;">Thank You for Contacting Us!</h2>
             
             <div style="background-color: white; padding: 20px; border-radius: 8px; margin-top: 20px;">
               <p>Hi ${safeName},</p>
-              <p style="color: #555; line-height: 1.6;">We have received your message and appreciate you reaching out to HireMyEscort. Our team will review your inquiry and get back to you as soon as possible, typically within 24-48 hours.</p>
+              <p style="color: #555; line-height: 1.6;">We have received your message and appreciate you reaching out to apsara of india. Our team will review your inquiry and get back to you as soon as possible, typically within 24-48 hours.</p>
               
               <h3 style="color: #333; margin-top: 20px;">Your Message Details:</h3>
               <p style="margin: 10px 0;"><strong>Subject:</strong> ${safeSubject}</p>
@@ -71,11 +72,11 @@ export const sendContactEmail = async (req, res) => {
             </div>
             
             <div style="margin-top: 20px; padding: 15px; background-color: #f0f0f0; border-left: 4px solid #ec4899; border-radius: 4px;">
-              <p style="color: #555; margin: 0;">If you don't hear from us within 48 hours, please check your spam folder or contact us directly at <strong>info@hiremyescort.com</strong></p>
+              <p style="color: #555; margin: 0;">If you don't hear from us within 48 hours, please check your spam folder or contact us directly at <strong>${FROM_EMAIL}</strong></p>
             </div>
             
             <div style="margin-top: 20px; padding-top: 15px; border-top: 1px solid #eee;">
-              <p style="color: #888; font-size: 12px;">Best regards,<br>HireMyEscort Team</p>
+              <p style="color: #888; font-size: 12px;">Best regards,<br>apsara of india Team</p>
             </div>
           </div>
         `,
