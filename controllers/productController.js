@@ -257,7 +257,7 @@ export const addProduct = async (req, res) => {
               {
                 overlay: "watermark",
                 flags: "relative",
-                width: "0.6", // 60% of image width (adjust if needed)
+                width: "0.3", // 30% of image width (adjust if needed)
                 crop: "scale",
                 gravity: "center",
                 opacity: 50, // adjust visibility
@@ -854,7 +854,7 @@ export const updateProduct = async (req, res) => {
               {
                 overlay: "watermark", // MUST EXIST in Cloudinary
                 flags: "relative",
-                width: "0.6", // 60% width watermark
+                width: "0.3", // 30% width watermark
                 crop: "scale",
                 gravity: "center",
                 opacity: 40,
@@ -1216,7 +1216,7 @@ export const adminUpdateProduct = async (req, res) => {
               {
                 overlay: "watermark",
                 flags: "relative",
-                width: "0.6",
+                width: "0.3",
                 crop: "scale",
                 gravity: "center",
                 opacity: 40,
